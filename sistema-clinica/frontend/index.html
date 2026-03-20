@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Clínica</title>
+</head>
+<body>
+
+<h2>Cadastro</h2>
+<input id="nome" placeholder="Nome">
+<input id="email" placeholder="Email">
+<input id="senha" placeholder="Senha">
+<button onclick="cadastrar()">Cadastrar</button>
+
+<h2>Login</h2>
+<input id="emailLogin" placeholder="Email">
+<input id="senhaLogin" placeholder="Senha">
+<button onclick="login()">Login</button>
+
+<h2>Agendamento</h2>
+<input id="data" type="date">
+<input id="hora" type="time">
+<button onclick="agendar()">Agendar</button>
+
+<script>
+const API = "http://localhost:3000";
+
+async function cadastrar() {
+  await fetch(API + "/cadastro", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      nome: nome.value,
+      email: email.value,
+      senha: senha.value
+    })
+  });
+  alert("Cadastrado!");
+}
+
+async function login() {
+  await fetch(API + "/login", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      email: emailLogin.value,
+      senha: senhaLogin.value
+    })
+  });
+  alert("Login feito!");
+}
+
+async function agendar() {
+  await fetch(API + "/agendar", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      nome: "Paciente",
+      data: data.value,
+      hora: hora.value
+    })
+  });
+  alert("Agendado!");
+}
+</script>
+
+</body>
+</html>
