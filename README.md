@@ -1,1 +1,4 @@
-# sistema-clinica
+# sistema-clinica/
+backend/
+frontend/
+README.md
